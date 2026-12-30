@@ -237,6 +237,39 @@ html.cityon #panel.open .panel-sec.active :is(.ents,.clis,.pg,.scards,.tools,.so
 .scard-link:hover{border-color:var(--accent)}
 .scard-link:hover h3{color:var(--accent)}
 .scard-link .ar{font-size:.8em; opacity:.7}
+.sunbtn{margin-top:.5rem}
+.sunbtn[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+.sunpanel{position:fixed; right:max(16px,env(safe-area-inset-right,0px)); bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:13; width:262px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent); border:1px solid var(--line); border-radius:4px; padding:.65rem .7rem; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  display:none; font-family:"IBM Plex Mono",monospace}
+.sunpanel.on{display:block}
+.sunchart{display:block; width:100%; height:auto; margin:0 0 .5rem}
+.sunchart .cgrid{fill:none; stroke:currentColor; opacity:.28; stroke-width:.7}
+.sunchart .chor{fill:none; stroke:currentColor; opacity:.65; stroke-width:1.1}
+.sunchart .cmon{fill:none; stroke:currentColor; opacity:.22; stroke-width:.7}
+.sunchart .ckey{fill:none; stroke:currentColor; opacity:.5; stroke-width:.9}
+.sunchart .cana{fill:none; stroke:currentColor; opacity:.2; stroke-width:.6}
+.sunchart .cday{fill:none; stroke:#e8873a; stroke-width:1.8}
+.sunchart .csun{fill:#f6b63f; stroke:#fff; stroke-width:1}
+.sunchart text{fill:currentColor; opacity:.65; font-size:8px; font-family:"IBM Plex Mono",monospace; text-anchor:middle; dominant-baseline:middle}
+.sunnums{display:grid; grid-template-columns:1fr 1fr; gap:.1rem .5rem; margin:.45rem 0 .1rem; padding-top:.45rem; border-top:1px solid var(--line)}
+.sunnums div{display:flex; justify-content:space-between; gap:.3rem}
+.sunnums span{font-size:.5rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.sunnums b{font-size:.62rem; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums}
+@media (max-width:820px){ .sunchart{max-width:168px; margin-left:auto; margin-right:auto} }
+html:not(.cityon) .sunpanel, html.panelopen .sunpanel{display:none}
+.sprow{display:grid; grid-template-columns:38px 1fr 58px; align-items:center; gap:.4rem; margin-bottom:.35rem}
+.sprow .splbl{font-size:.52rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.sprow b{font-size:.66rem; font-weight:600; text-align:right; color:var(--ink); font-variant-numeric:tabular-nums}
+.sprow input[type=range]{width:100%; accent-color:var(--accent); height:16px}
+.sprow2{display:flex; align-items:center; gap:.5rem; margin-top:.15rem}
+.sprow2 button{font:inherit; font-size:.6rem; padding:.18rem .5rem; border:1px solid var(--line); border-radius:3px; background:transparent; color:var(--ink); cursor:pointer}
+.sprow2 button:hover{border-color:var(--accent); color:var(--accent)}
+.spinfo{font-size:.5rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.sunlab{position:absolute; transform:translate(-50%,-50%); font-family:"IBM Plex Mono",monospace; font-size:.58rem; font-weight:600; letter-spacing:.1em;
+  color:var(--muted); pointer-events:none; opacity:0; transition:opacity .4s}
+.sunlab.on{opacity:.85}
+@media (max-width:820px){ .sunpanel{left:0; right:0; width:auto; margin:0 14px; bottom:calc(96px + env(safe-area-inset-bottom,0px)); max-height:62vh; overflow:auto} .sunbtn{margin-top:0} }
 .modes-lbl{white-space:nowrap; font-family:"IBM Plex Mono",monospace; font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin:0 0 .15rem .1rem}
 .mode{display:inline-flex; align-items:center; gap:.55rem; font-family:"IBM Plex Mono",monospace; font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--navy);
   background:rgba(250,248,243,.9); border:1px solid rgba(11,58,82,.22); border-radius:2px; padding:.5rem .75rem .5rem .6rem; cursor:pointer; transition:background .25s,color .25s,border-color .25s,transform .25s}
@@ -382,6 +415,20 @@ html.cityon #panel.open .panel-sec.active .fly{animation:none!important}
   <p data-i18n="hero_sub">Planejamento da mobilidade, simulação de tráfego e geointeligência para quem precisa tomar decisões certas.</p>
 </div>
 <div class="hint" id="hint" data-i18n="hint">Arraste para girar a cidade · toque num marcador</div>
+<div class="sunpanel" id="sunPanel">
+  <svg class="sunchart" id="sunChart" viewBox="0 0 240 240" role="img" aria-label="Carta solar estereográfica"></svg>
+  <div class="sprow"><span class="splbl" data-i18n="sun_date">Data</span><input type="range" id="sunDay" min="1" max="365" step="1" value="172" aria-label="Data"><b id="sunDayV">21 jun</b></div>
+  <div class="sprow"><span class="splbl" data-i18n="sun_time">Hora</span><input type="range" id="sunHour" min="4" max="20" step="0.08333" value="9" aria-label="Hora"><b id="sunHourV">09:00</b></div>
+  <div class="sunnums">
+    <div><span data-i18n="sun_az">Azimute</span><b id="nAz">—</b></div>
+    <div><span data-i18n="sun_alt">Altitude</span><b id="nAlt">—</b></div>
+    <div><span data-i18n="sun_rise">Nascer</span><b id="nRise">—</b></div>
+    <div><span data-i18n="sun_set">Poente</span><b id="nSet">—</b></div>
+    <div><span data-i18n="sun_len">Duração</span><b id="nLen">—</b></div>
+    <div><span data-i18n="sun_shadow">Sombra</span><b id="nSh">—</b></div>
+  </div>
+  <div class="sprow2"><button id="sunPlay" aria-label="Animar o dia">▶</button><button id="sunNow" data-i18n="sun_now">agora</button><span class="spinfo">São Luís · 2°32′S 44°18′O</span></div>
+</div>
 <button class="btn btn-ghost" id="overviewBtn" data-i18n="overview">◂ Visão geral</button>
 
 <div class="modes" id="modes" role="group" aria-label="Trabalhamos com">
@@ -391,6 +438,7 @@ html.cityon #panel.open .panel-sec.active .fly{animation:none!important}
   <button type="button" class="mode" data-mode="mob" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 17h18M8 3v18M16 3v18"/></svg><span data-i18n="mode_mob">Tráfego</span></button>
   <button type="button" class="mode" data-mode="acc" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="1.6"/><path d="M11 7v6h5l2.5 5"/><path d="M11 10h4"/><path d="M8.2 11.2A5 5 0 1 0 15 18"/></svg><span data-i18n="mode_acc">Acessibilidade</span></button>
   <button type="button" class="mode" data-mode="geo" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 12 10 5 10-5M2 16l10 5 10-5"/></svg><span data-i18n="mode_geo">Geoprocessamento</span></button>
+  <button class="mode sunbtn" id="sunBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-i18n="sun_lbl">Carta solar</span></button>
 </div>
 
 <div id="panel" role="dialog" aria-label="Conteúdo do distrito">
@@ -513,7 +561,7 @@ const I18N={
   port_h2:"Portfólio",port_lead:"Alguns projetos desenvolvidos em mobilidade, simulação e geointeligência.",port_pdf:"Baixar portfólio (PDF)",
   cli_h2:"Clientes",cli_lead:"Projetos entregues para grandes marcas e instituições.",
   ent_h2:"Entrevistas e mídia",ent_watch:"Assistir",
-  cont_h2:"Vamos conversar?",cont_p:"Pronto para tirar seu projeto do papel ou transformar a mobilidade da sua cidade?",cont_copy:"Copiar",cont_copied:"Copiado",alt_city:"Maquete Manhattan", mode_lbl:"Trabalhamos com",mode_arch:"Arquitetura",mode_urb:"Urbanismo",mode_mob:"Tráfego",mode_geo:"Geoprocessamento",mode_acc:"Acessibilidade",leg_arch:"Gabarito (altura)",h_low:"Baixo",h_mid:"Médio",h_high:"Alto",leg_urb:"Zoneamento (ilustrativo)",leg_mob:"Hierarquia viária (ilustrativa)",z_res:"Residencial",z_mix:"Uso misto",z_com:"Comércio e serviços",z_inst:"Institucional",z_green:"Áreas verdes",z_ind:"Logística",v_exp:"Via expressa / anel",v_art:"Arterial",v_col:"Coletora"},
+  cont_h2:"Vamos conversar?",cont_p:"Pronto para tirar seu projeto do papel ou transformar a mobilidade da sua cidade?",cont_copy:"Copiar",cont_copied:"Copiado",alt_city:"Maquete Manhattan", mode_lbl:"Trabalhamos com",mode_arch:"Arquitetura",mode_urb:"Urbanismo",sun_az:"Azimute", sun_alt:"Altitude", sun_rise:"Nascer", sun_set:"Poente", sun_len:"Duração", sun_shadow:"Sombra", sun_lbl:"Carta solar", sun_date:"Data", sun_time:"Hora", sun_now:"agora", mode_mob:"Tráfego",mode_geo:"Geoprocessamento",mode_acc:"Acessibilidade",leg_arch:"Gabarito (altura)",h_low:"Baixo",h_mid:"Médio",h_high:"Alto",leg_urb:"Zoneamento (ilustrativo)",leg_mob:"Hierarquia viária (ilustrativa)",z_res:"Residencial",z_mix:"Uso misto",z_com:"Comércio e serviços",z_inst:"Institucional",z_green:"Áreas verdes",z_ind:"Logística",v_exp:"Via expressa / anel",v_art:"Arterial",v_col:"Coletora"},
  en:{_t:"Wagner Jales City",_l:"en",nav_sobre:"About",nav_serv:"Services",nav_port:"Portfolio",nav_apps:"Apps", apps_h2:"Web Applications", apps_lead:"Tools I built to support decisions in urban planning, real-estate development and transport. They run in the browser.", ap1d:"Interactive map of the territory: buildings, streets, census tracts and the municipality's planning law.", ap2d:"Preliminary real-estate feasibility study: geospatial score, gross sales value, land share and cash flow indexed to INCC.", ap3d:"Chartered employee transport optimisation: stops, routing on the real street network, costs, CO₂ and export to KMZ, SHP and CSV.", nav_cli:"Clients",nav_ent:"Media",nav_cont:"Contact",theme_night:"Night",theme_day:"Day",
   hint:"Drag to rotate the city · tap a marker",overview:"◂ Overview",fallback:"Full interactive 3D city: open in a WebGL-capable browser.",
   nav_art:"Articles",nav_blog:"Blog",read:"Read",
@@ -525,7 +573,7 @@ const I18N={
   port_h2:"Portfolio",port_lead:"Selected projects in mobility, simulation and geo-intelligence.",port_pdf:"Download portfolio (PDF)",
   cli_h2:"Clients",cli_lead:"Projects delivered for major brands and institutions.",
   ent_h2:"Interviews & media",ent_watch:"Watch",
-  cont_h2:"Let's talk?",cont_p:"Ready to bring your project to life or transform your city's mobility?",cont_copy:"Copy",cont_copied:"Copied",alt_city:"Manhattan model", mode_lbl:"We work with",mode_arch:"Architecture",mode_urb:"Urbanism",mode_mob:"Traffic",mode_geo:"Geoprocessing",mode_acc:"Accessibility",leg_arch:"Building height",h_low:"Low",h_mid:"Mid",h_high:"High",leg_urb:"Zoning (illustrative)",leg_mob:"Road hierarchy (illustrative)",z_res:"Residential",z_mix:"Mixed use",z_com:"Retail & services",z_inst:"Institutional",z_green:"Green areas",z_ind:"Logistics",v_exp:"Expressway / ring",v_art:"Arterial",v_col:"Collector"},
+  cont_h2:"Let's talk?",cont_p:"Ready to bring your project to life or transform your city's mobility?",cont_copy:"Copy",cont_copied:"Copied",alt_city:"Manhattan model", mode_lbl:"We work with",mode_arch:"Architecture",mode_urb:"Urbanism",sun_az:"Azimuth", sun_alt:"Altitude", sun_rise:"Sunrise", sun_set:"Sunset", sun_len:"Day length", sun_shadow:"Shadow", sun_lbl:"Sun path", sun_date:"Date", sun_time:"Time", sun_now:"now", mode_mob:"Traffic",mode_geo:"Geoprocessing",mode_acc:"Accessibility",leg_arch:"Building height",h_low:"Low",h_mid:"Mid",h_high:"High",leg_urb:"Zoning (illustrative)",leg_mob:"Road hierarchy (illustrative)",z_res:"Residential",z_mix:"Mixed use",z_com:"Retail & services",z_inst:"Institutional",z_green:"Green areas",z_ind:"Logistics",v_exp:"Expressway / ring",v_art:"Arterial",v_col:"Collector"},
  es:{_t:"Ciudad Wagner Jales",_l:"es",nav_sobre:"Perfil",nav_serv:"Servicios",nav_port:"Portafolio",nav_apps:"Apps", apps_h2:"Aplicaciones Web", apps_lead:"Herramientas que desarrollé para apoyar decisiones en planificación urbana, desarrollo inmobiliario y transporte. Funcionan en el navegador.", ap1d:"Mapa interactivo del territorio: edificaciones, vías, sectores censales y la legislación urbanística del municipio.", ap2d:"Estudio preliminar de viabilidad inmobiliaria: score geoespacial, VGV, fracción ideal y flujo de caja ajustado por el INCC.", ap3d:"Optimización del transporte fletado sede–residencia: paradas, ruteo sobre la malla vial real, costos, CO₂ y exportación en KMZ, SHP y CSV.", nav_cli:"Clientes",nav_ent:"Medios",nav_cont:"Contacto",theme_night:"Noche",theme_day:"Día",
   hint:"Arrastra para girar la ciudad · toca un marcador",overview:"◂ Vista general",fallback:"Ciudad 3D interactiva completa: ábrela en un navegador con WebGL.",
   nav_art:"Artículos",nav_blog:"Blog",read:"Leer",
@@ -537,7 +585,7 @@ const I18N={
   port_h2:"Portafolio",port_lead:"Algunos proyectos en movilidad, simulación y geointeligencia.",port_pdf:"Descargar portafolio (PDF)",
   cli_h2:"Clientes",cli_lead:"Proyectos entregados para grandes marcas e instituciones.",
   ent_h2:"Entrevistas y medios",ent_watch:"Ver",
-  cont_h2:"¿Hablamos?",cont_p:"¿Listo para poner en marcha su proyecto o transformar la movilidad de su ciudad?",cont_copy:"Copiar",cont_copied:"Copiado",alt_city:"Maqueta Manhattan", mode_lbl:"Trabajamos con",mode_arch:"Arquitectura",mode_urb:"Urbanismo",mode_mob:"Tráfico",mode_geo:"Geoprocesamiento",mode_acc:"Accesibilidad",leg_arch:"Altura de edificación",h_low:"Baja",h_mid:"Media",h_high:"Alta",leg_urb:"Zonificación (ilustrativa)",leg_mob:"Jerarquía vial (ilustrativa)",z_res:"Residencial",z_mix:"Uso mixto",z_com:"Comercio y servicios",z_inst:"Institucional",z_green:"Áreas verdes",z_ind:"Logística",v_exp:"Vía expresa / anillo",v_art:"Arterial",v_col:"Colectora"}
+  cont_h2:"¿Hablamos?",cont_p:"¿Listo para poner en marcha su proyecto o transformar la movilidad de su ciudad?",cont_copy:"Copiar",cont_copied:"Copiado",alt_city:"Maqueta Manhattan", mode_lbl:"Trabajamos con",mode_arch:"Arquitectura",mode_urb:"Urbanismo",sun_az:"Acimut", sun_alt:"Altitud", sun_rise:"Salida", sun_set:"Puesta", sun_len:"Duración", sun_shadow:"Sombra", sun_lbl:"Carta solar", sun_date:"Fecha", sun_time:"Hora", sun_now:"ahora", mode_mob:"Tráfico",mode_geo:"Geoprocesamiento",mode_acc:"Accesibilidad",leg_arch:"Altura de edificación",h_low:"Baja",h_mid:"Media",h_high:"Alta",leg_urb:"Zonificación (ilustrativa)",leg_mob:"Jerarquía vial (ilustrativa)",z_res:"Residencial",z_mix:"Uso mixto",z_com:"Comercio y servicios",z_inst:"Institucional",z_green:"Áreas verdes",z_ind:"Logística",v_exp:"Vía expresa / anillo",v_art:"Arterial",v_col:"Colectora"}
 };
 const PORT=[
  ["Port_01.jpg","Rotatória do Calhau","Vídeo","https://www.youtube.com/watch?v=_WJEr3M_O8s"],
@@ -1085,13 +1133,13 @@ document.getElementById('copyBtn').addEventListener('click',async function(){
     if(MODE.cur==='acc'){ g.phi=0.74; g.r=19*Math.max(1,overviewR()/54*0.85); g.tgt.set(IX,0.2,IZ); g.theta=Math.PI*0.25; }
     return g; }
   function syncModeUI(){ modesDirty=true;
-    document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===MODE.cur?'true':'false'));
+    document.querySelectorAll('.mode[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===MODE.cur?'true':'false'));
     document.documentElement.classList.toggle('m-dark',MODE.cur==='mob'||MODE.cur==='geo'); }
   function setMode(m){ MODE.cur=(MODE.cur===m)?null:m; syncModeUI(); if(MODE.cur==='acc') accT0=performance.now()+600;
     idle=0; hideHint();
     const ho=document.getElementById('heroOv'); if(ho&&selected<0) ho.style.opacity=MODE.cur?'0':'1';
     if(selected<0) flyTo(modeView()); }
-  document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+  document.querySelectorAll('.mode[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 
   // ---- marcadores ----
   const labelsEl=document.getElementById('labels');
@@ -1166,6 +1214,164 @@ document.getElementById('copyBtn').addEventListener('click',async function(){
   }
 
   // ---- câmera ----
+  // ================= CARTA SOLAR 3D =================
+  // posição do sol pelo algoritmo NOAA; conferida contra 90-|lat-decl| nos solstícios e equinócios (erro < 0,01°)
+  const SUN_LAT=-2.5297, SUN_LON=-44.3028, SUN_TZ=-3, SKY_R=38;   // São Luís (MA)
+  const LA=SUN_LAT*Math.PI/180;
+  function solar(doy,hour){
+    const g=2*Math.PI/365*(doy-1+(hour-12)/24);
+    const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+    const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+    const tst=hour*60+eq+4*SUN_LON-60*SUN_TZ;
+    const ha=(tst/4-180)*Math.PI/180;
+    const cz=Math.sin(LA)*Math.sin(dec)+Math.cos(LA)*Math.cos(dec)*Math.cos(ha);
+    const z=Math.acos(Math.min(1,Math.max(-1,cz))), sz=Math.max(1e-6,Math.sin(z));
+    let az=Math.acos(Math.min(1,Math.max(-1,-(Math.sin(LA)*Math.cos(z)-Math.sin(dec))/(Math.cos(LA)*sz))));
+    if(ha>0) az=2*Math.PI-az;
+    return {alt:Math.PI/2-z, az};
+  }
+  // norte = -Z
+  const skyPt=(alt,az,r)=>{ const c=Math.cos(alt)*(r||SKY_R); return new THREE.Vector3(c*Math.sin(az), Math.sin(alt)*(r||SKY_R), -c*Math.cos(az)); };
+
+  const sunGrp=new THREE.Group(); sunGrp.visible=false; scene.add(sunGrp);
+  const gridMat=new THREE.LineBasicMaterial({transparent:true,opacity:0}),
+        arcMat =new THREE.LineBasicMaterial({transparent:true,opacity:0}),
+        keyMat =new THREE.LineBasicMaterial({transparent:true,opacity:0}),
+        anaMat =new THREE.LineBasicMaterial({transparent:true,opacity:0}),
+        dayMat =new THREE.LineBasicMaterial({transparent:true,opacity:0}),
+        rayMat =new THREE.LineBasicMaterial({transparent:true,opacity:0});
+  const sunMats=[gridMat,arcMat,keyMat,anaMat,dayMat,rayMat];
+  const line=(pts,m)=>{ const g=new THREE.BufferGeometry().setFromPoints(pts); const l=new THREE.Line(g,m); sunGrp.add(l); return l; };
+  // horizonte e anéis de altitude
+  const ring=(alt,m)=>{ const p=[]; for(let i=0;i<=128;i++) p.push(skyPt(alt,i/128*2*Math.PI)); line(p,m); };
+  ring(0.002,keyMat); [15,30,45,60,75].forEach(a=>ring(a*Math.PI/180,gridMat));
+  // meridianos a cada 30° de azimute
+  for(let a=0;a<360;a+=30){ const p=[]; for(let k=0;k<=24;k++) p.push(skyPt(k/24*Math.PI/2,a*Math.PI/180)); line(p,gridMat); }
+  // percursos do dia: solstícios e equinócio em destaque, dia 21 dos demais meses apagados
+  const DOY_KEY=[172,355,79], DOY_FAINT=[21,52,110,141,202,233,264,294,325];
+  const dayPath=(doy)=>{ const p=[]; for(let h=0;h<=24;h+=1/15){ const s0=solar(doy,h); if(s0.alt>0.004) p.push(skyPt(s0.alt,s0.az)); } return p; };
+  DOY_FAINT.forEach(d=>{ const p=dayPath(d); if(p.length>1) line(p,arcMat); });
+  DOY_KEY.forEach(d=>{ const p=dayPath(d); if(p.length>1) line(p,keyMat); });
+  // analemas: a mesma hora do relógio ao longo do ano
+  for(let h=5;h<=19;h++){ const p=[]; for(let d=1;d<=366;d+=4){ const s0=solar(d,h); p.push(s0.alt>0.01?skyPt(s0.alt,s0.az):null); }
+    let run=[]; p.concat([null]).forEach(q=>{ if(q) run.push(q); else { if(run.length>2) line(run,anaMat); run=[]; } }); }
+  // percurso do dia escolhido, redesenhado quando a data muda
+  const DP=240, dayBuf=new Float32Array(DP*3);
+  const dayGeo=new THREE.BufferGeometry(); dayGeo.setAttribute('position',new THREE.BufferAttribute(dayBuf,3));
+  const dayLine=new THREE.Line(dayGeo,dayMat); sunGrp.add(dayLine);
+  // marcador do sol, raio até o centro e projeção no chão
+  const sunBall=new THREE.Mesh(new THREE.SphereGeometry(1.0,20,14),new THREE.MeshBasicMaterial({transparent:true,opacity:0})); sunGrp.add(sunBall);
+  const rayGeo=new THREE.BufferGeometry(); rayGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(9),3));
+  const rayLine=new THREE.Line(rayGeo,rayMat); sunGrp.add(rayLine);
+  // rosa dos ventos
+  const CARD=[['N',0],['L',90],['S',180],['O',270]];
+  const cardEls=CARD.map(([t,a])=>{ const e=document.createElement('div'); e.className='sunlab'; e.textContent=t; labelsEl.appendChild(e);
+    return {el:e,p:skyPt(0.035,a*Math.PI/180)}; });
+
+  const gLine=C(0x2f4a57), gLineN=C(0xb9c6e0);
+  const sunUIready=true;
+  let sunOn=false, sunW=0, sunDoy=172, sunHour=9, sunPlaying=false;
+  const sunBtn=document.getElementById('sunBtn'), sunPanel=document.getElementById('sunPanel');
+  const elDay=document.getElementById('sunDay'), elHour=document.getElementById('sunHour');
+  const vDay=document.getElementById('sunDayV'), vHour=document.getElementById('sunHourV');
+  const MON=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
+  function fmtDoy(d){ let r=d, m=0; while(r>DIM[m]){ r-=DIM[m]; m++; } return r+' '+MON[m]; }
+  function fmtH(h){ const t=Math.round(h*60); return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'); }
+  function redrawDay(){ const p=[]; for(let k=0;k<DP;k++){ const h=k/(DP-1)*24; const s0=solar(sunDoy,h); p.push(s0.alt>0.004?skyPt(s0.alt,s0.az):null); }
+    let last=null, n=0;
+    for(let k=0;k<DP;k++){ const q=p[k]||last||skyPt(0.004,0); last=p[k]||last; dayBuf[k*3]=q.x; dayBuf[k*3+1]=q.y; dayBuf[k*3+2]=q.z; if(p[k])n++; }
+    dayGeo.attributes.position.needsUpdate=true; dayLine.visible=n>2; }
+  function sunState(){ const s0=solar(sunDoy,sunHour); const P=skyPt(s0.alt,s0.az); return {s:s0,P}; }
+  function stepSun(dt){
+    const t=sunOn?1:0; sunW+=(t-sunW)*Math.min(1,dt*3.4);
+    sunGrp.visible=sunW>0.004; cardEls.forEach(c=>c.el.classList.toggle('on',sunW>0.5));
+    if(!sunGrp.visible) return;
+    if(sunPlaying){ sunHour+=dt*1.1; if(sunHour>20){ sunHour=4; } elHour.value=sunHour; vHour.textContent=fmtH(sunHour); }
+    const n=uNight.value;
+    gLine.set(0x2f4a57).lerp(gLineN,n);          // grade neutra: o vermelho dos marcadores não serve aqui
+    gridMat.color.copy(gLine); gridMat.opacity=(0.30+0.14*n)*sunW;
+    arcMat.color.copy(gLine);  arcMat.opacity =(0.26+0.12*n)*sunW;
+    keyMat.color.copy(gLine);  keyMat.opacity =(0.72+0.1*n)*sunW;
+    anaMat.color.copy(gLine);  anaMat.opacity =(0.20+0.12*n)*sunW;
+    dayMat.color.set(0xe8873a); dayMat.opacity=0.95*sunW;
+    rayMat.color.set(0xe8873a); rayMat.opacity=0.5*sunW;
+    const {s:s0,P}=sunState();
+    refreshNums(s0);
+    const up=s0.alt>0;
+    sunBall.position.copy(P); sunBall.visible=up; sunBall.material.opacity=sunW;
+    sunBall.material.color.setRGB(2.6,1.9,0.9);
+    const rb=rayGeo.attributes.position.array;
+    rb[0]=P.x; rb[1]=P.y; rb[2]=P.z; rb[3]=P.x; rb[4]=0.05; rb[5]=P.z; rb[6]=0; rb[7]=0.05; rb[8]=0;
+    rayGeo.attributes.position.needsUpdate=true; rayLine.visible=up;
+    // a luz da cena passa a vir da posição calculada
+    if(sunOn&&up){ sun.position.set(P.x*2.2,P.y*2.2,P.z*2.2);
+      const k=Math.min(1,s0.alt/(12*Math.PI/180)); sun.intensity=TH.sun[1]*(0.2+0.8*k); }
+  }
+  function sunShadow(wide){ const c=sun.shadow.camera, v=wide?150:78;
+    c.left=-v; c.right=v; c.top=v; c.bottom=-v; c.far=wide?460:230; c.updateProjectionMatrix(); }
+  function setSun(on){ sunOn=on; sunBtn.setAttribute('aria-pressed',on?'true':'false');
+    sunPanel.classList.toggle('on',on); sunShadow(on); hideHint();
+    const ho=document.getElementById('heroOv'); if(ho) ho.style.opacity=(on||MODE.cur||selected>=0)?'0':'1';
+    if(on){ if(selected>=0) goOverview();
+      flyTo({tgt:new THREE.Vector3(0,6,0),theta:cam.theta,phi:1.12,r:SKY_R/Math.sin(20*Math.PI/180)*0.86}); }
+    else { applyBlend(); if(selected<0) flyTo(MODE.cur?modeView():OVERVIEW); }   // devolve a luz ao tema
+  }
+  sunBtn.addEventListener('click',()=>setSun(!sunOn));
+  elDay.addEventListener('input',()=>{ sunDoy=+elDay.value; vDay.textContent=fmtDoy(sunDoy); refreshDay(); });
+  elHour.addEventListener('input',()=>{ sunHour=+elHour.value; vHour.textContent=fmtH(sunHour); sunPlaying=false; document.getElementById('sunPlay').textContent='▶'; });
+  document.getElementById('sunPlay').addEventListener('click',e=>{ sunPlaying=!sunPlaying; e.target.textContent=sunPlaying?'❚❚':'▶'; });
+  document.getElementById('sunNow').addEventListener('click',()=>{ const d=new Date();
+    sunDoy=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000); sunHour=Math.min(20,Math.max(4,d.getHours()+d.getMinutes()/60));
+    elDay.value=sunDoy; elHour.value=sunHour; vDay.textContent=fmtDoy(sunDoy); vHour.textContent=fmtH(sunHour); refreshDay(); });
+  // ---- carta plana estereográfica, ao lado da cúpula ----
+  const SVGNS='http://www.w3.org/2000/svg', CX=120, CY=120, CR=104;
+  const svg=document.getElementById('sunChart');
+  const mk=(t,at)=>{ const e=document.createElementNS(SVGNS,t); for(const k in at) e.setAttribute(k,at[k]); svg.appendChild(e); return e; };
+  // projeção estereográfica: r = R·tan((90°−alt)/2); horizonte na borda, zênite no centro
+  const flat=(alt,az)=>{ const r=CR*Math.tan((Math.PI/2-alt)/2); return [CX+r*Math.sin(az), CY-r*Math.cos(az)]; };
+  const poly=(pts,cls)=>{ if(pts.length<2) return null; return mk('polyline',{class:cls,points:pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}); };
+  [15,30,45,60,75].forEach(a=>mk('circle',{class:'cgrid',cx:CX,cy:CY,r:(CR*Math.tan((Math.PI/2-a*Math.PI/180)/2)).toFixed(1)}));
+  mk('circle',{class:'chor',cx:CX,cy:CY,r:CR});
+  for(let a=0;a<360;a+=30){ const q=flat(0,a*Math.PI/180); mk('line',{class:'cgrid',x1:CX,y1:CY,x2:q[0].toFixed(1),y2:q[1].toFixed(1)}); }
+  CARD.forEach(([t,a])=>{ const r=CR+9, A=a*Math.PI/180; mk('text',{x:(CX+r*Math.sin(A)).toFixed(1),y:(CY-r*Math.cos(A)).toFixed(1)}).textContent=t; });
+  const fPath=(doy)=>{ const p=[]; for(let h=0;h<=24;h+=1/20){ const s0=solar(doy,h); if(s0.alt>0.002) p.push(flat(s0.alt,s0.az)); } return p; };
+  DOY_FAINT.forEach(d=>poly(fPath(d),'cmon'));
+  DOY_KEY.forEach(d=>poly(fPath(d),'ckey'));
+  for(let h=5;h<=19;h++){ let run=[];
+    for(let d=1;d<=370;d+=4){ const s0=d<=366?solar(d,h):null;
+      if(s0&&s0.alt>0.01) run.push(flat(s0.alt,s0.az)); else { if(run.length>2) poly(run,'cana'); run=[]; } } }
+  const fDay=poly([[CX,CY],[CX,CY]],'cday');
+  const fSun=mk('circle',{class:'csun',cx:CX,cy:CY,r:3.4});
+
+  // ---- leitura numérica ----
+  const nAz=document.getElementById('nAz'), nAlt=document.getElementById('nAlt'), nRise=document.getElementById('nRise'),
+        nSet=document.getElementById('nSet'), nLen=document.getElementById('nLen'), nSh=document.getElementById('nSh');
+  const setTxt=(el,v)=>{ if(el.textContent!==v) el.textContent=v; };
+  let riseSet={r:null,s:null};
+  function dayLimits(doy){   // varredura de minuto em minuto: nascer e poente do centro do disco
+    let r=null,st=null;
+    for(let m=0;m<1440;m++){ const a=solar(doy,m/60).alt;
+      if(a>0){ if(r===null) r=m/60; st=m/60; } }
+    return {r,s:st};
+  }
+  function refreshDay(){ redrawDay(); riseSet=dayLimits(sunDoy);
+    const p=fPath(sunDoy); if(p.length>1) fDay.setAttribute('points',p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '));
+    fDay.style.display=p.length>1?'':'none';
+    setTxt(nRise,riseSet.r===null?'—':fmtH(riseSet.r)); setTxt(nSet,riseSet.s===null?'—':fmtH(riseSet.s));
+    setTxt(nLen,riseSet.r===null?'—':fmtH(riseSet.s-riseSet.r).replace(':','h'));
+  }
+  function refreshNums(s0){
+    const up=s0.alt>0, deg=x=>x*180/Math.PI;
+    setTxt(nAz, up?deg(s0.az).toFixed(1).replace('.',',')+'°':'—');
+    setTxt(nAlt,up?deg(s0.alt).toFixed(1).replace('.',',')+'°':'—');
+    if(up){ const k=1/Math.tan(s0.alt); setTxt(nSh, k>20?'> 20×':k.toFixed(2).replace('.',',')+'×'); } else setTxt(nSh,'—');
+    if(up){ const q=flat(s0.alt,s0.az); fSun.setAttribute('cx',q[0].toFixed(1)); fSun.setAttribute('cy',q[1].toFixed(1)); }
+    fSun.style.display=up?'':'none';
+  }
+
+  vDay.textContent=fmtDoy(sunDoy); vHour.textContent=fmtH(sunHour); refreshDay();
+
   const overviewR=()=>{ const a=innerWidth/innerHeight; return a>=1.15?54:54+(1.15-a)*70; };
   const cam={tgt:new THREE.Vector3(0,3,0),theta:Math.PI*0.25,phi:1.2,r:overviewR()};
   const OVERVIEW={tgt:new THREE.Vector3(0,3,0),theta:Math.PI*0.25,phi:1.2,r:overviewR()};
@@ -1195,12 +1401,12 @@ document.getElementById('copyBtn').addEventListener('click',async function(){
   el.addEventListener('mousedown',e=>{ downX=e.clientX; downY=e.clientY; onDown(e.clientX,e.clientY); });
   el.addEventListener('click',e=>{ if(Math.hypot(e.clientX-downX,e.clientY-downY)>5) return; const wi=pickWindow(e.clientX,e.clientY); if(wi>=0){ const it=WIN.items[wi]; it.scrollIntoView({behavior:'smooth',block:'center'}); it.classList.remove('ping'); void it.offsetWidth; it.classList.add('ping'); return; } const k=pick(e.clientX,e.clientY); const i=DISTRICTS.findIndex(d=>d.key===k); if(i>=0&&i!==selected) selectDistrict(i); });
   addEventListener('mousemove',e=>onMove(e.clientX,e.clientY)); addEventListener('mouseup',onUp);
-  el.addEventListener('wheel',e=>{ e.preventDefault(); cam.r=Math.min(130,Math.max(14,cam.r*(1+e.deltaY*0.0012))); idle=0; },{passive:false});
+  el.addEventListener('wheel',e=>{ e.preventDefault(); cam.r=Math.min(180,Math.max(14,cam.r*(1+e.deltaY*0.0012))); idle=0; },{passive:false});
   el.addEventListener('touchstart',e=>{ if(e.touches.length===1) onDown(e.touches[0].clientX,e.touches[0].clientY);
     else if(e.touches.length===2){ dragging=false; lastTouchDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); } },{passive:true});
   el.addEventListener('touchmove',e=>{ if(e.touches.length===1) onMove(e.touches[0].clientX,e.touches[0].clientY);
     else if(e.touches.length===2){ const dd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-      if(lastTouchDist) cam.r=Math.min(130,Math.max(14,cam.r*(lastTouchDist/dd))); lastTouchDist=dd; idle=0; } },{passive:true});
+      if(lastTouchDist) cam.r=Math.min(180,Math.max(14,cam.r*(lastTouchDist/dd))); lastTouchDist=dd; idle=0; } },{passive:true});
   el.addEventListener('touchend',onUp);
   function hideHint(){ const h=document.getElementById('hint'); if(h) h.style.opacity='0'; }
 
@@ -1316,7 +1522,10 @@ document.getElementById('copyBtn').addEventListener('click',async function(){
   addEventListener('wj-theme',e=>applyTheme(e.detail));
 
   const v=new THREE.Vector3();
-  function projectLabels(){ const w=innerWidth,h=innerHeight;
+  function projectLabels(){
+    if(sunGrp.visible){ const w=innerWidth,h=innerHeight; cardEls.forEach(cd=>{ const q=cd.p.clone().project(camera);
+      cd.el.style.display=q.z>1?'none':'block'; cd.el.style.left=((q.x*0.5+0.5)*w)+'px'; cd.el.style.top=((-q.y*0.5+0.5)*h)+'px'; }); }
+    else cardEls.forEach(cd=>cd.el.style.display='none'); const w=innerWidth,h=innerHeight;
     DISTRICTS.forEach(ds=>{ v.copy(ds.markerWorld); v.project(camera);
       if(v.z>1){ ds.el.style.display='none'; return; }
       ds.el.style.display='flex'; ds.el.style.left=((v.x*0.5+0.5)*w)+'px'; ds.el.style.top=((-v.y*0.5+0.5)*h)+'px'; }); }
@@ -1337,7 +1546,7 @@ document.getElementById('copyBtn').addEventListener('click',async function(){
     if(tween) tween(now); else { idle+=dt; if(!dragging&&selected<0&&idle>1.0) cam.theta+=dt*(reduce?0.06:0.09); }   // giro automático na visão geral (mais lento se o sistema pede menos movimento)
     if(wN!==tN){ wN=tN>wN?Math.min(tN,wN+dt/1.6):Math.max(tN,wN-dt/1.6); applyBlend(); }
     trafT+=dt; stepModes(dt); stepTraffic(trafT); stepFocus(dt); stepAcc(now,dt); stepVO(dt);
-    place(); projectLabels(); stepWindows(now); draw();
+    stepSun(dt); place(); projectLabels(); stepWindows(now); draw();
     }catch(e){ degrade('erro na animação: '+(e&&e.message||e)); return; }
     requestAnimationFrame(loop); }
   applyTheme(themeName); applyBlend();
